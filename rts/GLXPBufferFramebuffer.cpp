@@ -33,7 +33,7 @@ bool GLXPBufferFramebuffer::init()
 	int pbufAttrib[] = {
 		GLX_PBUFFER_WIDTH, width,
 		GLX_PBUFFER_HEIGHT, height,
-		GLX_LARGEST_PBUFFER, False,
+		GLX_LARGEST_PBUFFER, True,
 		None
 	};
 	g_windowContext = glXGetCurrentContext();
