@@ -5,12 +5,11 @@
 
 #include "StdAfx.h"
 
-#include <iostream>
-#include <string>
-
 #include <AL/al.h>
 #include <ogg/ogg.h>
 #include <vorbis/vorbisfile.h>
+
+#include <string>
 
 // 256KB buffer
 #define BUFFER_SIZE (4096 * 64)
@@ -35,10 +34,10 @@ class COggStream {
 		std::string errorString(int code);
 
 	private:
-		FILE*			oggFile;
-		OggVorbis_File	oggStream;
-		vorbis_info*	vorbisInfo;
-		vorbis_comment*	vorbisComment;
+		FILE* oggFile;
+		OggVorbis_File oggStream;
+		vorbis_info* vorbisInfo;
+		vorbis_comment* vorbisComment;
 
 		ALuint buffers[2];
 		ALuint source;
