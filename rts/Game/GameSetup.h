@@ -2,7 +2,6 @@
 #define __GAME_SETUP_H__
 
 #include <string>
-#include <map>
 
 #include "GameSetupData.h"
 

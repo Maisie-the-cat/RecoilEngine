@@ -1,7 +1,6 @@
 #include "StdAfx.h"
 #include <algorithm>
 #include <cctype>
-#include <SDL.h>
 #include "GameSetup.h"
 #include "GameVersion.h"
 #include "LogOutput.h"
@@ -20,8 +19,6 @@
 
 
 using namespace std;
-
-extern Uint8 *keys;
 
 extern string stupidGlobalMapname;
 
@@ -55,7 +52,9 @@ bool CGameSetup::Init(std::string setupFile)
 	return ret;
 }
 
-/** @brief random number generator function object for use with std::random_shuffle */
+/** @brief random number generator function object for use with std::random_shuffle
+ * @todo we could use UnsyncedRNG here 
+ * */
 struct UnsyncedRandomNumberGenerator {
 	/** @brief returns a random number in the range [0, n) */
 	int operator()(int n) {
