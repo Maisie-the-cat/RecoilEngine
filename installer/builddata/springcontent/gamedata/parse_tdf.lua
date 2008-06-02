@@ -140,7 +140,7 @@ local function ParseElement(text, pos)
     local _, _, v = string.find(v, '(.-)%s*$') -- remove trailing space
     current[k] = v
     if (debug) then
-      pritn('  PAIR:  ' .. k .. ' = ' .. v,
+      print('  PAIR:  ' .. k .. ' = ' .. v,
             (e + 1) .. '/' .. FindLineNum(pos, cleanText))
     end
     return e + 1
