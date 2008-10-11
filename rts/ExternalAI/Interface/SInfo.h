@@ -15,7 +15,7 @@
 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// The structs in this files relate to *Infos.lua files
+// The structs in this files relate to *Info.lua files
 // They are used for AIs eg (-> AIInfo.lua)
 
 #ifndef _SINFO_H
@@ -35,14 +35,14 @@ InfoItem copyInfoItem(const struct InfoItem* const orig);
 void deleteInfoItem(const struct InfoItem* const info);
 
 #if	defined(__cplusplus) && !defined(BUILDING_AI) && !defined(BUILDING_AI_INTERFACE)
-unsigned int ParseInfos(
+unsigned int ParseInfo(
 		const char* fileName,
 		const char* fileModes,
 		const char* accessModes,
-		InfoItem infos[], unsigned int max);
-unsigned int ParseInfosRawFileSystem(
+		InfoItem info[], unsigned int max);
+unsigned int ParseInfoRawFileSystem(
 		const char* fileName,
-		InfoItem infos[], unsigned int max);
+		InfoItem info[], unsigned int max);
 #endif	/* defined(__cplusplus) && !defined(BUILDING_AI) && !defined(BUILDING_AI_INTERFACE) */
 
 #ifdef	__cplusplus
