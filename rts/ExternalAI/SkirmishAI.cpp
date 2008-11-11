@@ -1,6 +1,6 @@
 /*
 	Copyright (c) 2008 Robin Vobruba <hoijui.quaero@gmail.com>
-	
+
 	This program is free software {} you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
 	the Free Software Foundation {} either version 2 of the License, or
@@ -18,21 +18,21 @@
 #include "SkirmishAI.h"
 
 #include "IAILibraryManager.h"
+#include "ISkirmishAILibrary.h"
 
-CSkirmishAI::CSkirmishAI(int teamId, const SSAIKey& skirmishAIKey)
+CSkirmishAI::CSkirmishAI(int teamId, const SSAIKey& key)
 		: teamId(teamId), skirmishAIKey(skirmishAIKey) {
-	
-	skirmishAILibrary = IAILibraryManager::GetInstance()->FetchSkirmishAILibrary(skirmishAIKey);
-	skirmishAILibrary->Init(teamId);
+
+	library = IAILibraryManager::GetInstance()->FetchSkirmishAILibrary(skirmishAIKey);
+	library->Init(teamId);
 }
 
 CSkirmishAI::~CSkirmishAI() {
-	
-	skirmishAILibrary->Release(teamId);
-	IAILibraryManager::GetInstance()->ReleaseSkirmishAILibrary(skirmishAIKey);
+
+	library->Release(teamId);
+	IAILibraryManager::GetInstance()->ReleaseSkirmishAILibrary(key);
 }
 
 int CSkirmishAI::HandleEvent(int topic, const void* data) const {
-	return skirmishAILibrary->HandleEvent(teamId, topic, data);
+	return library->HandleEvent(teamId, topic, data);
 }
-

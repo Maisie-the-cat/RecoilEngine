@@ -1,6 +1,6 @@
 /*
 	Copyright (c) 2008 Robin Vobruba <hoijui.quaero@gmail.com>
-	
+
 	This program is free software {} you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
 	the Free Software Foundation {} either version 2 of the License, or
@@ -78,14 +78,14 @@ void AIException(const char *what);
 CSkirmishAIWrapper::CSkirmishAIWrapper(int teamId, const SSAIKey& key,
 		const std::map<std::string, std::string>& options)
 		: teamId(teamId), cheatEvents(false), key(key) {
-	
-	std::map<std::string, std::string>::const_iterator op;
-    for (op = options.begin(); op != options.end(); ++op) {
-        optionKeys.push_back(op->first);
-        optionValues.push_back(op->second);
-    }
 
-	LoadSkirmishAI(teamId, key, false);
+	std::map<std::string, std::string>::const_iterator op;
+	for (op = options.begin(); op != options.end(); ++op) {
+		optionKeys.push_back(op->first);
+		optionValues.push_back(op->second);
+	}
+
+	LoadSkirmishAI(false);
 
 	Init();
 }
@@ -95,7 +95,7 @@ void CSkirmishAIWrapper::PreDestroy() {
 }
 
 CSkirmishAIWrapper::~CSkirmishAIWrapper() {
-	
+
 	if (ai) {
 		Release();
 		delete c_callback;
@@ -108,16 +108,15 @@ void CSkirmishAIWrapper::Serialize(creg::ISerializer* s) {}
 
 
 void CSkirmishAIWrapper::PostLoad() {
-	LoadSkirmishAI(teamId, key, true);
+	LoadSkirmishAI(true);
 }
 
 
 
-void CSkirmishAIWrapper::LoadSkirmishAI(int teamId,
-		const SSAIKey& skirmishAIKey, bool postLoad) {
-	
+void CSkirmishAIWrapper::LoadSkirmishAI(bool postLoad) {
+
 	ai = SAFE_NEW CSkirmishAI(teamId, key);
-	
+
 	IAILibraryManager* libManager = IAILibraryManager::GetInstance();
 	libManager->FetchSkirmishAILibrary(key);
 	const CSkirmishAILibraryInfo* infos =
@@ -169,9 +168,9 @@ static const char** allocCStrArray(std::vector<std::string> strVec) {
 	unsigned int size = strVec.size();
 	strArr = (const char**) calloc(size, sizeof(char*));
 	unsigned int i;
-    for (i = 0; i < size; ++i) {
-        strArr[i] = strVec[i].c_str();
-    }
+	for (i = 0; i < size; ++i) {
+		strArr[i] = strVec[i].c_str();
+	}
 
 	return strArr;
 }
@@ -188,19 +187,19 @@ void CSkirmishAIWrapper::Init() {
 }
 
 void CSkirmishAIWrapper::Release() {
-	
+
 	SReleaseEvent evtData = {teamId};
 	ai->HandleEvent(EVENT_RELEASE, &evtData);
-	
+
 	free(optionKeys_c);
 	free(optionValues_c);
-	
+
 	// further cleanup is done in the destructor
 }
 
 
 void CSkirmishAIWrapper::Load(std::istream* s) {
-	
+
 /* TODO
 	SLoadAIEvent evtData = {s.TO_FILENAME(TODO), callback};
 	ai->HandleEvent(EVENT_LOAD_AI, &evtData);
@@ -208,7 +207,7 @@ void CSkirmishAIWrapper::Load(std::istream* s) {
 }
 
 void CSkirmishAIWrapper::Save(std::ostream* s) {
-	
+
 /* TODO
 	SSaveAIEvent evtData = {s.TO_FILENAME(TODO)};
 	ai->HandleEvent(EVENT_SAVE_AI, &evtData);
@@ -216,39 +215,39 @@ void CSkirmishAIWrapper::Save(std::ostream* s) {
 }
 
 void CSkirmishAIWrapper::UnitIdle(int unitId) {
-	
+
 	SUnitIdleEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_UNIT_IDLE, &evtData);
 }
 
 void CSkirmishAIWrapper::UnitCreated(int unitId) {
-	
+
 	SUnitCreatedEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_UNIT_CREATED, &evtData);
 }
 
 void CSkirmishAIWrapper::UnitFinished(int unitId) {
-	
+
 	SUnitFinishedEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_UNIT_FINISHED, &evtData);
 }
 
 void CSkirmishAIWrapper::UnitDestroyed(int unitId, int attackerUnitId) {
-	
+
 	SUnitDestroyedEvent evtData = {unitId, attackerUnitId};
 	ai->HandleEvent(EVENT_UNIT_DESTROYED, &evtData);
 }
 
 void CSkirmishAIWrapper::UnitDamaged(int unitId, int attackerUnitId,
 		float damage, const float3& dir) {
-	
+
 	SUnitDamagedEvent evtData = {unitId, attackerUnitId, damage,
 			dir.toSAIFloat3()};
 	ai->HandleEvent(EVENT_UNIT_DAMAGED, &evtData);
 }
 
 void CSkirmishAIWrapper::UnitMoveFailed(int unitId) {
-	
+
 	SUnitMoveFailedEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_UNIT_MOVE_FAILED, &evtData);
 }
@@ -260,70 +259,70 @@ void CSkirmishAIWrapper::UnitGiven(int unitId, int oldTeam, int newTeam) {
 }
 
 void CSkirmishAIWrapper::UnitCaptured(int unitId, int oldTeam, int newTeam) {
-	
+
 	SUnitCapturedEvent evtData = {unitId, oldTeam, newTeam};
 	ai->HandleEvent(EVENT_UNIT_CAPTURED, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyEnterLOS(int unitId) {
-	
+
 	SEnemyEnterLOSEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_ENEMY_ENTER_LOS, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyLeaveLOS(int unitId) {
-	
+
 	SEnemyLeaveLOSEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_ENEMY_LEAVE_LOS, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyEnterRadar(int unitId) {
-	
+
 	SEnemyEnterRadarEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_ENEMY_ENTER_RADAR, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyLeaveRadar(int unitId) {
-	
+
 	SEnemyLeaveRadarEvent evtData = {unitId};
 	ai->HandleEvent(EVENT_ENEMY_LEAVE_RADAR, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyDestroyed(int enemyUnitId, int attackerUnitId) {
-	
+
 	SEnemyDestroyedEvent evtData = {enemyUnitId, attackerUnitId};
 	ai->HandleEvent(EVENT_ENEMY_DESTROYED, &evtData);
 }
 
 void CSkirmishAIWrapper::EnemyDamaged(int enemyUnitId, int attackerUnitId,
 		float damage, const float3& dir) {
-	
+
 	SEnemyDamagedEvent evtData = {enemyUnitId, attackerUnitId, damage,
 			dir.toSAIFloat3()};
 	ai->HandleEvent(EVENT_ENEMY_DAMAGED, &evtData);
 }
 
 void CSkirmishAIWrapper::Update(int frame) {
-	
+
 	SUpdateEvent evtData = {frame};
 	ai->HandleEvent(EVENT_UPDATE, &evtData);
 }
 
 void CSkirmishAIWrapper::GotChatMsg(const char* msg, int fromPlayerId) {
-	
+
 	SMessageEvent evtData = {fromPlayerId, msg};
 	ai->HandleEvent(EVENT_MESSAGE, &evtData);
 }
 
 void CSkirmishAIWrapper::WeaponFired(int unitId, int weaponDefId) {
-	
+
 	SWeaponFiredEvent evtData = {unitId, weaponDefId};
 	ai->HandleEvent(EVENT_WEAPON_FIRED, &evtData);
 }
 
 void CSkirmishAIWrapper::PlayerCommandGiven(
 		const std::vector<int>& selectedUnits, const Command& c, int playerId) {
-	
+
 	unsigned int numUnits = selectedUnits.size();
 	int unitIds[numUnits];
 	for (unsigned int i=0; i < numUnits; ++i) {
@@ -331,7 +330,7 @@ void CSkirmishAIWrapper::PlayerCommandGiven(
 	}
 	int sCommandId;
 	void* sCommandData = mallocSUnitCommand(-1, -1, &c, &sCommandId);
-	
+
 	SPlayerCommandEvent evtData = {unitIds, numUnits, sCommandId, sCommandData,
 			playerId};
 	ai->HandleEvent(EVENT_PLAYER_COMMAND, &evtData);
@@ -339,7 +338,7 @@ void CSkirmishAIWrapper::PlayerCommandGiven(
 
 void CSkirmishAIWrapper::SeismicPing(int allyTeam, int unitId,
 		const float3& pos, float strength) {
-	
+
 	SSeismicPingEvent evtData = {pos.toSAIFloat3(), strength};
 	ai->HandleEvent(EVENT_SEISMIC_PING, &evtData);
 }
@@ -360,4 +359,3 @@ int CSkirmishAIWrapper::HandleEvent(int topic, const void* data) const
 {
 	return ai->HandleEvent(topic, data);
 }
-

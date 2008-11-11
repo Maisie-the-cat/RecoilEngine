@@ -1,6 +1,6 @@
 /*
 	Copyright (c) 2008 Robin Vobruba <hoijui.quaero@gmail.com>
-	
+
 	This program is free software {} you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
 	the Free Software Foundation {} either version 2 of the License, or
@@ -42,11 +42,11 @@ public:
 
 	void Serialize(creg::ISerializer *s);
 	void PostLoad();
-	
+
 	// AI Events
 	virtual void Load(std::istream *s);
 	virtual void Save(std::ostream *s);
-	
+
 	virtual void UnitIdle(int unitId);
 	virtual void UnitCreated(int unitId);
 	virtual void UnitFinished(int unitId);
@@ -67,27 +67,25 @@ public:
 	virtual void PlayerCommandGiven(const std::vector<int>& selectedUnits, const Command& c, int playerId);
 	virtual void SeismicPing(int allyTeam, int unitId, const float3& pos, float strength);
 
-	
-	
+
 	virtual void PreDestroy(); // called just before all the units are destroyed
-	
-    virtual int GetTeamId() const;
-	
-    virtual void SetCheatEventsEnabled(bool enable);
-    virtual bool IsCheatEventsEnabled() const;
-	
-	
-	
+
+	virtual int GetTeamId() const;
+
+	virtual void SetCheatEventsEnabled(bool enable);
+	virtual bool IsCheatEventsEnabled() const;
+
+
 	/**
 	 * inherited form ISkirmishAI.
 	 * CAUTION: takes C AI Interface events, not engine C++ ones!
 	 */
-    virtual int HandleEvent(int topic, const void* data) const;
+	virtual int HandleEvent(int topic, const void* data) const;
 
 private:
 	virtual void Init();
 	virtual void Release();
-	
+
 private:
 	int teamId;
 	bool cheatEvents;
@@ -109,7 +107,7 @@ private:
 //	typedef IGlobalAI* (*GETNEWAIBYNAME)(const char*, int);
 //	typedef void (*RELEASEAI)(IGlobalAI* i);
 //	typedef bool (*ISLOADSUPPORTED)();
-	
+
 //	ISCINTERFACE _IsCInterfaceFunc;
 //	GETGLOBALAIVERSION _GetGlobalAiVersionFunc;
 //	GETNEWAI _GetNewAIFunc;
@@ -118,10 +116,7 @@ private:
 //	ISLOADSUPPORTED _IsLoadSupportedFunc;
 
 private:
-	void LoadSkirmishAI(int teamId, const SSAIKey& skirmishAIKey, bool postLoad);
-//	void LoadCPPAI(int, const char*, bool, bool, bool);
-//	void LoadJavaProxyAI();
+	void LoadSkirmishAI(bool postLoad);
 };
 
-#endif /* _SKIRMISHAIWRAPPER_H */
-
+#endif // _SKIRMISHAIWRAPPER_H
