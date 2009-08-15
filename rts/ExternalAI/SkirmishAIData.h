@@ -15,12 +15,14 @@
 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 	@author	Robin Vobruba <hoijui.quaero@gmail.com>
- */
+*/
 
 #ifndef __SKIRMISH_AI_DATA_H
 #define __SKIRMISH_AI_DATA_H
 
 #include "ExternalAI/SkirmishAIBase.h"
+
+#include "creg/creg_cond.h"
 
 #include <string>
 #include <vector>
@@ -31,6 +33,8 @@
  * @see Game/GameSetup
  */
 class SkirmishAIData : public SkirmishAIBase {
+private:
+	CR_DECLARE(SkirmishAIData);
 public:
 	std::string shortName;
 	std::string version;
