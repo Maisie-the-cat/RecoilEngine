@@ -1,14 +1,11 @@
 // a validation script
-// runs a Kaik vs Kaik game
+// runs a KAIK vs KAIK game
 [GAME]
 {
 	IsHost=1;
 	MyPlayerName=TestMonkey;
-
-	ModHash=876493953;
-	MapHash=1055816218;
 	Mapname=Altair_Crossing-V1;
-	GameType=Balanced Annihilation V7.50;
+	GameType=Balanced Annihilation V7.60;
 
 	startpostype=3;
 	[mapoptions]
