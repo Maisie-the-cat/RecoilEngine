@@ -2,7 +2,6 @@
 #define FLOW_ECONOMY_SYSTEM_H__
 
 #include "Sim/Ecs/EcsMain.h"
-#include "Sim/Misc/Resource.h"
 
 
 class FlowEconomySystem {
