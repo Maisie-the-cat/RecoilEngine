@@ -21,9 +21,10 @@ struct BubbleParticleData {
 static_assert(sizeof(BubbleParticleData) % 16 == 0);
 
 class BubbleParticleGenerator : public ParticleGenerator<BubbleParticleData, BubbleParticleGenerator> {
+	friend class ParticleGenerator<BubbleParticleData, BubbleParticleGenerator>;
 public:
 	BubbleParticleGenerator() {}
-	~BubbleParticleGenerator() override {}
+	~BubbleParticleGenerator() {}
 protected:
-	bool GenerateCPUImpl() override { return false; }
+	bool GenerateCPUImpl() { return false; }
 };
